@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sombra secreta</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23f7c12e'/><path d='M8 27V7l5 4h6l5-4v20z' fill='%23281a4a'/><circle cx='13' cy='16' r='2' fill='%23fff'/><circle cx='19' cy='16' r='2' fill='%23fff'/></svg>">
+</head>
+<body>
+<canvas id="escena" tabindex="0" aria-label="Escultura en 3D. Gírala con las flechas hasta que su sombra forme una figura."></canvas>
+
+<header>
+  <h1>Sombra secreta</h1>
+  <p id="consigna">Gira la escultura hasta que su sombra revele una figura.</p>
+</header>
+<p id="nivel" class="papel"></p>
+<p id="calor" class="papel" aria-live="polite"></p>
+
+<nav id="menu">
+  <button id="pista">Pista</button>
+  <button id="abrir-galeria">Figuras</button>
+  <button id="abrir-dibujo">Dibujar la mía</button>
+  <button id="sonido" aria-pressed="true">Sonido</button>
+</nav>
+
+<section id="victoria" hidden>
+  <h2 id="nombre"></h2>
+  <p id="resumen"></p>
+  <div class="fila">
+    <button id="siguiente" class="fuerte">Siguiente</button>
+    <button id="repetir">Repetir</button>
+    <button id="borrar" hidden>Borrar figura</button>
+  </div>
+</section>
+
+<dialog id="galeria" aria-labelledby="t-galeria">
+  <h2 id="t-galeria">Figuras</h2>
+  <div class="cuadros" id="cuadros"></div>
+  <h3 id="t-mias">Las tuyas</h3>
+  <div class="cuadros" id="mias"></div>
+  <button class="cerrar">Cerrar</button>
+</dialog>
+
+<dialog id="dibujo" aria-labelledby="t-dibujo">
+  <h2 id="t-dibujo">Dibuja una silueta</h2>
+  <p id="consejo">Hazla rellena y grande. Luego pásale la pantalla a alguien para que la descubra.</p>
+  <canvas id="hoja" width="640" height="640" aria-label="Hoja para dibujar"></canvas>
+  <div class="fila">
+    <button id="pincel" aria-pressed="true">Pincel</button>
+    <button id="goma" aria-pressed="false">Goma</button>
+    <label>Grosor <input id="grosor" type="range" min="16" max="130" value="64"></label>
+    <button id="limpiar">Limpiar</button>
+  </div>
+  <label class="titulo">Se llama <input id="titulo" maxlength="24" placeholder="un secreto" autocomplete="off"></label>
+  <div class="fila">
+    <button id="crear" class="fuerte">Convertir en sombra</button>
+    <button class="cerrar">Cancelar</button>
+  </div>
+</dialog>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

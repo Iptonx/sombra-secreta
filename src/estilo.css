@@ -1,0 +1,62 @@
+:root { --tinta: #281a4a; --papel: #fff8ea; --fuerte: #281a4a; --muro: #f7c12e }
+* { box-sizing: border-box; min-width: 0 }
+[hidden] { display: none !important }
+html, body { height: 100%; margin: 0; overflow: hidden }
+body { background: var(--muro); color: var(--tinta); font: 400 20px/1.25 'Londrina Solid', 'Arial Narrow', sans-serif; letter-spacing: .02em }
+h1, h2, h3, p { margin: 0 }
+h1, h2, h3 { font-weight: 900; line-height: .92; letter-spacing: 0 }
+button, input { font: inherit; letter-spacing: inherit; color: inherit }
+button { cursor: pointer; border: 0; min-height: 46px; padding: 4px 18px; background: var(--papel); clip-path: polygon(3% 4%, 98% 0, 100% 92%, 1% 100%); -webkit-tap-highlight-color: transparent; transition: transform .12s }
+button:hover { transform: rotate(-1.5deg) scale(1.04) }
+button:focus-visible { background: #ffe07a }
+input:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px }
+button[aria-pressed=false] { opacity: .72 }
+#sonido[aria-pressed=false] { text-decoration: line-through }
+.fuerte { background: var(--fuerte); color: var(--papel); font-size: 24px }
+.fuerte:focus-visible { background: #4b2fa0 }
+#escena { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: none }
+#escena:active { cursor: grabbing }
+
+header { position: fixed; top: max(18px, env(safe-area-inset-top)); left: clamp(16px, 3vw, 44px); pointer-events: none; max-width: 15em }
+h1 { font-size: clamp(44px, 6.4vw, 92px) }
+#consigna { margin-top: 10px; font-size: clamp(20px, 1.9vw, 25px); transition: opacity .6s }
+.papel { background: var(--papel); padding: 6px 16px; clip-path: polygon(0 8%, 100% 0, 97% 100%, 3% 94%) }
+#nivel { position: fixed; top: max(20px, env(safe-area-inset-top)); right: clamp(16px, 3vw, 44px) }
+#calor { position: fixed; left: clamp(16px, 3vw, 44px); bottom: max(86px, calc(env(safe-area-inset-bottom) + 86px)); font-size: 26px; transition: background .3s, color .3s }
+#menu { position: fixed; left: clamp(16px, 3vw, 44px); bottom: max(22px, env(safe-area-inset-bottom)); display: flex; gap: 8px }
+.fila { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
+
+#victoria { position: fixed; left: clamp(16px, 3vw, 44px); bottom: 100px; width: min(430px, 40vw) }
+#victoria h2 { font-size: clamp(48px, 7vw, 104px); overflow-wrap: anywhere }
+#victoria p { margin: 14px 0 18px; font-size: 24px }
+body.ganado header, body.ganado #calor, body.ganado #pista { display: none }
+
+dialog { border: 0; padding: 26px; width: min(720px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; background: var(--papel); color: var(--tinta) }
+dialog::backdrop { background: #281a4aa8 }
+dialog button { background: #f0dfbd }
+dialog .fuerte { background: var(--fuerte) }
+dialog h2 { font-size: 46px; margin-bottom: 12px }
+dialog h3 { font-size: 28px; margin: 22px 0 10px }
+.cuadros { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 10px; margin-bottom: 18px }
+.cuadros button { aspect-ratio: 1; padding: 8px; display: grid; place-items: center; font-size: 40px; font-weight: 900 }
+.cuadros img { width: 100%; height: 100%; object-fit: contain }
+#dibujo { width: min(520px, calc(100vw - 24px)) }
+#hoja { display: block; width: min(100%, 46dvh); aspect-ratio: 1; margin: 14px auto; background: #f7c12e; touch-action: none; cursor: crosshair }
+#dibujo .fila { margin-top: 10px }
+#dibujo label { display: flex; align-items: center; gap: 8px }
+#grosor { width: 110px; accent-color: var(--tinta) }
+.titulo { margin: 12px 0 }
+#titulo { flex: 1; min-height: 46px; padding: 0 12px; border: 3px solid var(--tinta); background: #fff }
+
+@media (max-aspect-ratio: 23/20) {
+  h1 { font-size: clamp(38px, 10vw, 72px) }
+  header { max-width: calc(100% - 130px) }
+  #consigna { margin-top: 4px }
+  #menu { right: 16px; justify-content: center; gap: 6px }
+  #menu button { padding: 4px 12px }
+  #calor { left: 50%; translate: -50% }
+  #victoria { width: auto; right: 16px; text-align: center; bottom: 90px }
+  #victoria .fila { justify-content: center }
+}
+@media (max-width: 400px) { #menu button { padding: 4px 9px; font-size: 18px } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
