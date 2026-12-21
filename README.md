@@ -4,6 +4,8 @@ Unas piezas de colores flotan sin ningún sentido, pero **su sombra esconde una 
 
 Rompecabezas 3D para el navegador, hecho con [Three.js](https://threejs.org).
 
+**[▶ Jugar ahora](https://iptonx.github.io/sombra-secreta/)** (en computadora o celular, sin instalar nada)
+
 | Primero parece un desorden... | ...hasta que das con el ángulo |
 | --- | --- |
 | ![Piezas sueltas y una sombra sin forma](docs/llama-antes.jpg) | ![Las piezas forman una llama de colores](docs/llama.jpg) |
@@ -55,4 +57,4 @@ La silueta se corta en trozos y cada uno se coloca a distinta distancia dentro d
 
 ## Otras webs de la serie
 
-[Mini planeta](https://github.com/Iptonx/mini-planeta) · [Vuelo de papel](https://github.com/Iptonx/vuelo-de-papel) · [Bolaza](https://github.com/Iptonx/bolaza)
+[Mini planeta](https://github.com/Iptonx/mini-planeta) · [Vuelo de papel](https://github.com/Iptonx/vuelo-de-papel) · [Bolaza](https://github.com/Iptonx/bolaza) · [Tumbatodo](https://github.com/Iptonx/tumbatodo)
